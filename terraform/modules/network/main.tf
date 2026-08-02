@@ -56,23 +56,27 @@ resource "azurerm_subnet_network_security_group_association" "private_endpoints_
 # DNS Zones for Keyvault & Storage Account
 resource "azurerm_private_dns_zone" "keyvault" {
   name                = "privatelink.vaultcore.azure.net"
+  tags                = var.tags
   resource_group_name = var.resource_group_name
 }
 
 resource "azurerm_private_dns_zone" "storage_acc" {
   name                = "privatelink.blob.core.windows.net"
+  tags                = var.tags
   resource_group_name = var.resource_group_name
 }
 
 # Link DNS Zones to VNET
 resource "azurerm_private_dns_zone_virtual_network_link" "keyvault" {
   name                = var.kv_dns_link_name
+  tags                = var.tags
   private_dns_zone_id = azurerm_private_dns_zone.keyvault.id
   virtual_network_id  = azurerm_virtual_network.this.id
 }
 
 resource "azurerm_private_dns_zone_virtual_network_link" "storage_acc" {
   name                = var.sa_dns_link_name
+  tags                = var.tags
   private_dns_zone_id = azurerm_private_dns_zone.storage_acc.id
   virtual_network_id  = azurerm_virtual_network.this.id
 }
