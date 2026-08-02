@@ -58,7 +58,7 @@ if [[ "$SHARED_KEY_ACCESS" == "false" ]]; then
       --scope "$(az storage account show -n "$SA_NAME" -g "$RG_NAME" --query id -o tsv)"
 fi
 
-## Create blob container - sometimes takes 10-30s
+## Create blob container - sometimes takes 10-30s after prev. permission assignment
 echo "Creating the container '$CONTAINER_NAME'..."
 created="false"
 for i in {1..10}; do
