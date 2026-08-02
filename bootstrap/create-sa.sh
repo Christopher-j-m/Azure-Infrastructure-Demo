@@ -5,7 +5,7 @@ set -euo pipefail
 SA_NAME="tfstorage1404"
 RG_NAME="prodyna-rg"
 CONTAINER_NAME="tfstates"
-LOCATION="westeurope"
+LOCATION="germanywestcentral"
 ACCESS_TIER="Cool"
 SKU="Standard_LRS"
 HTTPS_ONLY="true"
@@ -24,7 +24,7 @@ if [[ "$(az storage account check-name -n "${SA_NAME}" --query nameAvailable -o 
 fi
 
 ## Create Storage Account
-echo "Creating SA '$SA_NAME' in RG '$RG_NAME'"
+echo "Creating SA '$SA_NAME' in RG '$RG_NAME'..."
 az storage account create \
     -n "$SA_NAME" \
     -g "$RG_NAME" \
@@ -39,7 +39,7 @@ az storage account create \
 
 ## Set blob retention policies
 if [[ "$ENABLE_VERSIONING" == "true" ]]; then
-    echo "Enabling blob version & retention policies"
+    echo "Enabling blob version & retention policies..."
     az storage account blob-service-properties update \
         -n "$SA_NAME" \
         -g "$RG_NAME" \
@@ -58,8 +58,8 @@ if [[ "$SHARED_KEY_ACCESS" == "false" ]]; then
       --scope "$(az storage account show -n "$SA_NAME" -g "$RG_NAME" --query id -o tsv)"
 fi
 
-## Create blob container
-echo "Creating the container '$CONTAINER_NAME'"
+## Create blob container - sometimes takes 10-30s
+echo "Creating the container '$CONTAINER_NAME'..."
 created="false"
 for i in {1..10}; do
     az storage container create \
