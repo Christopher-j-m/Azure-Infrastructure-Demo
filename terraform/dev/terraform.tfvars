@@ -62,3 +62,9 @@ https_traffic_only_enabled       = true
 shared_access_key_enabled        = false
 sa_public_network_access_enabled = false
 allow_nested_items_to_be_public  = false
+
+# AKS
+aks_cluster_name             = "dev-aks-cluster"
+default_node_pool_node_count = 1
+default_node_pool_vm_size    = "Standard_D2s_v3"
+aks_to_kv_role_name          = "Key Vault Secrets User"

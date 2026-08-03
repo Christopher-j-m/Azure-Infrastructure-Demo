@@ -47,17 +47,34 @@ module "akv" {
 }
 
 module "storage" {
-  source                        = "../modules/storage"
-  location                      = data.azurerm_resource_group.this.location
-  storage_account_name          = var.storage_account_name
-  resource_group_name           = var.resource_group_name
-  account_tier                  = var.account_tier
-  account_replication_type      = var.account_replication_type
-  tags                          = local.tags
-  https_traffic_only_enabled    = var.https_traffic_only_enabled
-  shared_access_key_enabled     = var.shared_access_key_enabled
-  public_network_access_enabled = var.sa_public_network_access_enabled
+  source                          = "../modules/storage"
+  location                        = data.azurerm_resource_group.this.location
+  storage_account_name            = var.storage_account_name
+  resource_group_name             = var.resource_group_name
+  account_tier                    = var.account_tier
+  account_replication_type        = var.account_replication_type
+  tags                            = local.tags
+  https_traffic_only_enabled      = var.https_traffic_only_enabled
+  shared_access_key_enabled       = var.shared_access_key_enabled
+  public_network_access_enabled   = var.sa_public_network_access_enabled
   allow_nested_items_to_be_public = var.allow_nested_items_to_be_public
+}
+
+module "aks" {
+  source                       = "../modules/aks"
+  location                     = data.azurerm_resource_group.this.location
+  cluster_name                 = var.aks_cluster_name
+  resource_group_name          = var.resource_group_name
+  tags                         = local.tags
+  default_node_pool_node_count = var.default_node_pool_node_count
+  default_node_pool_vm_size    = var.default_node_pool_vm_size
+  aks_subnet_id                = module.network.aks_subnet_id
+}
+
+resource "azurerm_role_assignment" "aks_to_kv" {
+  scope                = module.akv.key_vault_id
+  role_definition_name = var.aks_to_kv_role_name
+  principal_id         = module.aks.kubelet_identity_object_id
 }
 
 module "sa_private_endpoint" {

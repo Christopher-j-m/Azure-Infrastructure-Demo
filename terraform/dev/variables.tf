@@ -162,3 +162,25 @@ variable "allow_nested_items_to_be_public" {
   description = "Whether to allow nested items to be public for the Storage Account"
   type        = bool
 }
+
+## AKS
+variable "aks_cluster_name" {
+  description = "The name of the AKS cluster"
+  type        = string
+}
+
+variable "default_node_pool_node_count" {
+  description = "The number of nodes in the default node pool"
+  type        = number
+}
+
+variable "default_node_pool_vm_size" {
+  description = "The size of the VMs in the default node pool"
+  type        = string
+}
+
+variable "aks_to_kv_role_name" {
+  description = "Role name for the AKS to Key Vault role assignment"
+  type        = string
+
+}
