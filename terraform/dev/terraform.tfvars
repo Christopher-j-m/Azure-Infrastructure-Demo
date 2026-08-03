@@ -66,5 +66,8 @@ allow_nested_items_to_be_public  = false
 # AKS
 aks_cluster_name             = "dev-aks-cluster"
 default_node_pool_node_count = 1
-default_node_pool_vm_size    = "Standard_D2s_v3"
+default_node_pool_vm_size    = "standard_b2pls_v2"
 aks_to_kv_role_name          = "Key Vault Secrets User"
+aks_to_sa_role_name          = "Storage Blob Data Contributor"
+aks_service_cidr             = "172.16.0.0/16"
+aks_dns_service_ip           = "172.16.0.2"

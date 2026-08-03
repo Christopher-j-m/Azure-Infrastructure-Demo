@@ -182,5 +182,19 @@ variable "default_node_pool_vm_size" {
 variable "aks_to_kv_role_name" {
   description = "Role name for the AKS to Key Vault role assignment"
   type        = string
+}
 
+variable "aks_to_sa_role_name" {
+  description = "Role name for the AKS to Storage Account role assignment"
+  type        = string
+}
+
+variable "aks_service_cidr" {
+  description = "The CIDR for the AKS service network"
+  type        = string
+}
+
+variable "aks_dns_service_ip" {
+  description = "The DNS service IP for the AKS cluster"
+  type        = string
 }

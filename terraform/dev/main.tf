@@ -69,11 +69,19 @@ module "aks" {
   default_node_pool_node_count = var.default_node_pool_node_count
   default_node_pool_vm_size    = var.default_node_pool_vm_size
   aks_subnet_id                = module.network.aks_subnet_id
+  service_cidr                 = var.aks_service_cidr
+  dns_service_ip               = var.aks_dns_service_ip
 }
 
 resource "azurerm_role_assignment" "aks_to_kv" {
   scope                = module.akv.key_vault_id
   role_definition_name = var.aks_to_kv_role_name
+  principal_id         = module.aks.kubelet_identity_object_id
+}
+
+resource "azurerm_role_assignment" "aks_to_sa" {
+  scope                = module.storage.storage_account_id
+  role_definition_name = var.aks_to_sa_role_name
   principal_id         = module.aks.kubelet_identity_object_id
 }
 

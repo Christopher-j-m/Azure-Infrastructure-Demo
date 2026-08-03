@@ -12,6 +12,13 @@ resource "azurerm_kubernetes_cluster" "this" {
     vnet_subnet_id = var.aks_subnet_id
   }
 
+  network_profile {
+    network_plugin      = "azure"
+    network_plugin_mode = "overlay"
+    service_cidr        = var.service_cidr
+    dns_service_ip      = var.dns_service_ip
+  }
+
   node_provisioning_profile {
     mode = "Manual"
   }

@@ -32,3 +32,13 @@ variable "aks_subnet_id" {
   description = "The ID of the subnet for the AKS cluster"
   type        = string
 }
+
+variable "service_cidr" {
+  description = "The CIDR for the AKS service network"
+  type        = string
+}
+
+variable "dns_service_ip" {
+  description = "The DNS service IP for the AKS cluster"
+  type        = string
+}
