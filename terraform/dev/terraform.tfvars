@@ -1,7 +1,9 @@
+# General
 subscription_id     = "84170acc-db68-45b7-aa47-28e273bd86fd"
 resource_group_name = "prodyna-rg"
 environment         = "dev"
 
+# Network
 vnet_name                               = "dev-vnet"
 vnet_address_space                      = ["10.0.0.0/16"]
 aks_subnet_name                         = "aks-subnet"
@@ -35,16 +37,28 @@ private_endpoints_nsg_security_rules = [
   }
 ]
 
+# DNS Links
 kv_dns_link_name = "kv-dns-link"
 sa_dns_link_name = "sa-dns-link"
 
-key_vault_name                = "dev-kv1404"
-sku                           = "standard"
-rbac_authorization_enabled    = true
-public_network_access_enabled = false
-soft_delete_retention_days    = 7
-purge_protection_enabled      = false
-kv_role_name                  = "Key Vault Secrets Officer"
+# Azure KV
+key_vault_name                   = "dev-kv1404"
+kv_sku                           = "standard"
+rbac_authorization_enabled       = true
+kv_public_network_access_enabled = false
+soft_delete_retention_days       = 7
+purge_protection_enabled         = false
+kv_role_name                     = "Key Vault Secrets Officer"
 
-akv_private_endpoint_name = "akv_priv_endpoint"
+# Private Endpoints
+akv_private_endpoint_name = "akv-priv-endpoint"
 sa_private_endpoint_name  = "sa-priv-endpoint"
+
+# Storage Account
+storage_account_name             = "devstgacct1404"
+account_tier                     = "Standard"
+account_replication_type         = "LRS"
+https_traffic_only_enabled       = true
+shared_access_key_enabled        = false
+sa_public_network_access_enabled = false
+allow_nested_items_to_be_public  = false

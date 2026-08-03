@@ -86,7 +86,7 @@ variable "key_vault_name" {
   type        = string
 }
 
-variable "sku" {
+variable "kv_sku" {
   description = "SKU of the Key Vault (e.g., 'standard' or 'premium')"
   type        = string
 }
@@ -96,7 +96,7 @@ variable "rbac_authorization_enabled" {
   type        = bool
 }
 
-variable "public_network_access_enabled" {
+variable "kv_public_network_access_enabled" {
   description = "Enable public network access for the Key Vault"
   type        = bool
 }
@@ -125,4 +125,40 @@ variable "akv_private_endpoint_name" {
 variable "sa_private_endpoint_name" {
   description = "Name of the private endpoint for the Storage Account"
   type        = string
+}
+
+## Storage Account
+variable "storage_account_name" {
+  description = "Name of the Storage Account"
+  type        = string
+}
+
+variable "account_tier" {
+  description = "The tier of the storage account (e.g., 'Standard' or 'Premium')"
+  type        = string
+}
+
+variable "account_replication_type" {
+  description = "The replication type of the storage account (e.g., 'LRS', 'GRS', 'RAGRS')"
+  type        = string
+}
+
+variable "https_traffic_only_enabled" {
+  description = "Whether to enable HTTPS traffic only for the Storage Account"
+  type        = bool
+}
+
+variable "shared_access_key_enabled" {
+  description = "Whether to enable shared access keys for the Storage Account"
+  type        = bool
+}
+
+variable "sa_public_network_access_enabled" {
+  description = "Enable public network access for the Key Vault"
+  type        = bool
+}
+
+variable "allow_nested_items_to_be_public" {
+  description = "Whether to allow nested items to be public for the Storage Account"
+  type        = bool
 }

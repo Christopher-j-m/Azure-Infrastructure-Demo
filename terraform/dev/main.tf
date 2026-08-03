@@ -37,13 +37,27 @@ module "akv" {
   key_vault_name                = var.key_vault_name
   resource_group_name           = var.resource_group_name
   tags                          = local.tags
-  sku                           = var.sku
+  sku                           = var.kv_sku
   rbac_authorization_enabled    = var.rbac_authorization_enabled
-  public_network_access_enabled = var.public_network_access_enabled
+  public_network_access_enabled = var.kv_public_network_access_enabled
   soft_delete_retention_days    = var.soft_delete_retention_days
   purge_protection_enabled      = var.purge_protection_enabled
   kv_role_name                  = var.kv_role_name
   kv_role_assignee_id           = data.azurerm_client_config.current.object_id
+}
+
+module "storage" {
+  source                        = "../modules/storage"
+  location                      = data.azurerm_resource_group.this.location
+  storage_account_name          = var.storage_account_name
+  resource_group_name           = var.resource_group_name
+  account_tier                  = var.account_tier
+  account_replication_type      = var.account_replication_type
+  tags                          = local.tags
+  https_traffic_only_enabled    = var.https_traffic_only_enabled
+  shared_access_key_enabled     = var.shared_access_key_enabled
+  public_network_access_enabled = var.sa_public_network_access_enabled
+  allow_nested_items_to_be_public = var.allow_nested_items_to_be_public
 }
 
 module "sa_private_endpoint" {
@@ -52,7 +66,7 @@ module "sa_private_endpoint" {
   resource_group_name     = var.resource_group_name
   location                = data.azurerm_resource_group.this.location
   subnet_id               = module.network.private_endpoints_subnet_id
-  target_resource_id      = TODO... 
+  target_resource_id      = module.storage.storage_account_id
   target_subresource_name = "blob"
   private_dns_zone_ids    = [module.network.sa_dns_zone_id]
   tags                    = local.tags
@@ -64,7 +78,7 @@ module "akv_private_endpoint" {
   resource_group_name     = var.resource_group_name
   location                = data.azurerm_resource_group.this.location
   subnet_id               = module.network.private_endpoints_subnet_id
-  target_resource_id      = TODO...
+  target_resource_id      = module.akv.key_vault_id
   target_subresource_name = "vault"
   private_dns_zone_ids    = [module.network.kv_dns_zone_id]
   tags                    = local.tags
