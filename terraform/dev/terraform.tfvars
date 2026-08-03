@@ -37,3 +37,14 @@ private_endpoints_nsg_security_rules = [
 
 kv_dns_link_name = "kv-dns-link"
 sa_dns_link_name = "sa-dns-link"
+
+key_vault_name                = "dev-kv1404"
+sku                           = "standard"
+rbac_authorization_enabled    = true
+public_network_access_enabled = false
+soft_delete_retention_days    = 7
+purge_protection_enabled      = false
+kv_role_name                  = "Key Vault Secrets Officer"
+
+akv_private_endpoint_name = "akv_priv_endpoint"
+sa_private_endpoint_name  = "sa-priv-endpoint"

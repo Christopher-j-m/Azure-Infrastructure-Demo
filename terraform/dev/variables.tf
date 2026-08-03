@@ -79,3 +79,50 @@ variable "sa_dns_link_name" {
   description = "Name of the DNS Zone link for Storage Account"
   type        = string
 }
+
+## Key Vault
+variable "key_vault_name" {
+  description = "Name of the Key Vault"
+  type        = string
+}
+
+variable "sku" {
+  description = "SKU of the Key Vault (e.g., 'standard' or 'premium')"
+  type        = string
+}
+
+variable "rbac_authorization_enabled" {
+  description = "Enable RBAC authorization for the Key Vault"
+  type        = bool
+}
+
+variable "public_network_access_enabled" {
+  description = "Enable public network access for the Key Vault"
+  type        = bool
+}
+
+variable "soft_delete_retention_days" {
+  description = "Number of days to retain deleted items in the Key Vault"
+  type        = number
+}
+
+variable "purge_protection_enabled" {
+  description = "Enable purge protection for the Key Vault"
+  type        = bool
+}
+
+variable "kv_role_name" {
+  description = "Role name for the Key Vault role assignment"
+  type        = string
+}
+
+## Private Endpoints
+variable "akv_private_endpoint_name" {
+  description = "Name of the private endpoint for the Key Vault"
+  type        = string
+}
+
+variable "sa_private_endpoint_name" {
+  description = "Name of the private endpoint for the Storage Account"
+  type        = string
+}
