@@ -1,6 +1,6 @@
 # General
-subscription_id     = "84170acc-db68-45b7-aa47-28e273bd86fd"
-resource_group_name = "prodyna-rg"
+subscription_id     = "MY_TOP_SECRET_SUBSCRIPTION"
+resource_group_name = "RG-Christopher-Julian-Mueller"
 environment         = "dev"
 
 # Network
@@ -42,7 +42,7 @@ kv_dns_link_name = "kv-dns-link"
 sa_dns_link_name = "sa-dns-link"
 
 # Azure KV
-key_vault_name                   = "dev-kv1404"
+key_vault_name                   = "pd-interview-kv"
 kv_sku                           = "standard"
 rbac_authorization_enabled       = true
 kv_public_network_access_enabled = false
@@ -55,7 +55,7 @@ akv_private_endpoint_name = "akv-priv-endpoint"
 sa_private_endpoint_name  = "sa-priv-endpoint"
 
 # Storage Account
-storage_account_name             = "devstgacct1404"
+storage_account_name             = "pdinterviewsa"
 account_tier                     = "Standard"
 account_replication_type         = "LRS"
 https_traffic_only_enabled       = true
@@ -66,7 +66,7 @@ allow_nested_items_to_be_public  = false
 # AKS
 aks_cluster_name             = "dev-aks-cluster"
 default_node_pool_node_count = 1
-default_node_pool_vm_size    = "standard_b2pls_v2"
+default_node_pool_vm_size    = "standard_b2ls_v2"
 aks_to_kv_role_name          = "Key Vault Secrets User"
 aks_to_sa_role_name          = "Storage Blob Data Contributor"
 aks_service_cidr             = "172.16.0.0/16"

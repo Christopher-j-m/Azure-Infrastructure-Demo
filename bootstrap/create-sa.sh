@@ -2,10 +2,10 @@
 set -euo pipefail
 
 ## Variables
-SA_NAME="tfstorage1404"
-RG_NAME="prodyna-rg"
+SA_NAME="pdinterviewtfbackend"
+RG_NAME="RG-Christopher-Julian-Mueller"
 CONTAINER_NAME="tfstates"
-LOCATION="germanywestcentral"
+LOCATION="westeurope"
 ACCESS_TIER="Cool"
 SKU="Standard_LRS"
 HTTPS_ONLY="true"

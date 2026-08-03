@@ -2,6 +2,7 @@ locals {
   tags = {
     environment = var.environment
     managed_by  = "terraform"
+    source = "https://github.com/Christopher-j-m/Azure-Infrastructure-Demo"
   }
 }
 
