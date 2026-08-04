@@ -1,0 +1,78 @@
+name: Terraform Dev
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "Terraform action to run"
+        type: choice
+        required: true
+        default: plan
+        options:
+          - plan
+          - apply
+          - destroy
+
+permissions:
+  contents: read
+  id-token: write 
+
+# Never run this pipeline in parallel
+concurrency:
+  group: terraform-dev
+  cancel-in-progress: false
+
+env:
+  TF_VERSION: "1.15.8"
+  TF_IN_AUTOMATION: "true"
+  # Azure Provider has pre-defined env vars that we can use to skip the login step
+  # => https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/guides/service_principal_oidc
+  ARM_USE_OIDC: "true"
+  ARM_USE_AZUREAD: "true" 
+  ARM_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+  ARM_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+  ARM_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+jobs:
+  terraform:
+    name: Terraform
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform/dev
+    steps:
+      # TODO: Check if all repo variables are set and fail if not
+      - uses: actions/checkout@v7
+
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+          terraform_wrapper: false
+
+      - name: Terraform fmt
+        working-directory: terraform
+        run: terraform fmt -check -recursive
+
+      - name: Terraform init
+        run: terraform init -input=false -backend-config=backend.hcl
+
+      - name: Terraform validate
+        run: terraform validate
+
+      - name: Terraform plan
+        run: |
+          destroy_flag=""
+          if [ "${{ inputs.action }}" = "destroy" ]; then
+            destroy_flag="-destroy"
+          fi
+          
+          terraform plan \
+            -input=false \
+            -lock-timeout=5m \
+            ${destroy_flag} \
+            -var="subscription_id=${ARM_SUBSCRIPTION_ID}" \
+            -out=tfplan
+
+      - name: Terraform apply
+        if: inputs.action != 'plan'
+        run: terraform apply -input=false -auto-approve -lock-timeout=5m tfplan
